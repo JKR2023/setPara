@@ -13,14 +13,14 @@ def load_config():   # Lädt Host, Port und erlaubte Apps aus der Config-Datei
         with open(CONFIG_FILE, "r", encoding=Codepage) as f:
             lines = [line.strip() for line in f if line.strip()]
     if len(lines) < 3:
-        print("error: Config-File has not enough information ")  # Falls die Datei korrupt ist, nutzen wir Defaults
+        print("error: Config-File has not enough information \n")
     try:
         host = lines[0]
         port = int(lines[1])
-        appname = lines[2].lower() #  App-Namen mit selchem der Client sich beim Server anmelden soll
+        appname = lines[2].lower() #  App-Namen mit welchem der Client sich beim Server anmelden soll
         return host, port, appname
     except ValueError:
-        print("error: Port in line 2 has to be an number")
+        print("error: Port in line 2 has to be an number \n")
 
 
 def send_data(app_name, command, data_input):
@@ -33,15 +33,15 @@ def send_data(app_name, command, data_input):
             if "OK" in response:
                 full_message = f"{command}|{data_input}"  # 2. Schritt: Befehl und Input senden
                 s.sendall(full_message.encode(Codepage))
-                print(f"Server accepted. {APPNAME}. Info sent.")
+                print(f"Server accepted. {APPNAME}. Info sent. \n")
                 final_ack = s.recv(1024).decode(Codepage) # Optionale Bestätigung vom Server lesen
-                print(f"Server answer: {final_ack}")
+                print(f"Server answer: {final_ack} \n")
             else:
-                print(f"Access denied: {response}")
+                print(f"Access denied: {response} \n")
     except ConnectionRefusedError:
-        print("error:  Server-Ticketmaster is not running or port 18180 is occupied.")
+        print("error:  Server-Ticketmaster is not running or port 18180 is occupied. \n")
     except Exception as e:
-        print(f"an error is occured: {e}")
+        print(f"an error is occured: {e} \n")
 
 
 if __name__ == "__main__":
